@@ -120,23 +120,23 @@ async def slot_handler(message: Message, command: CommandObject):
 
     if combo == ["7️⃣", "7️⃣", "7️⃣"]:
         win = total_bets_sum * 100
-        payout_text = f"🎰 Крутим барабаны...\n{combo_text}\n🎉 Джекпот! Вы выиграли 100x от всех ставок: {win}!"
+        payout_text = f"🎰 Крутим барабаны...\n————————\n| {combo_text[0]} | {combo_text[1]} | {combo_text[2]} |\n————————\n🎉 Джекпот! Вы выиграли 100x от всех ставок: {win}!"
         users_balance[user_id] += win
         total_bets_sum = 0
     elif combo == ["🍇", "🍇", "🍇"]:
         win = bet * 10
-        payout_text = f"🎰 Крутим барабаны...\n{combo_text}\n🎉 Вы выиграли 10x ставки: {win}!"
+        payout_text = f"🎰 Крутим барабаны...\n————————\n| {combo_text[0]} | {combo_text[1]} | {combo_text[2]} |\n————————\n🎉 Вы выиграли 10x ставки: {win}!"
         users_balance[user_id] += win
     elif combo == ["🍒", "🍒", "🍒"]:
         win = bet * 5
-        payout_text = f"🎰 Крутим барабаны...\n{combo_text}\n🎉 Вы выиграли 5x ставки: {win}!"
+        payout_text = f"🎰 Крутим барабаны...\n————————\n| {combo_text[0]} | {combo_text[1]} | {combo_text[2]} |\n————————\n🎉 Вы выиграли 5x ставки: {win}!"
         users_balance[user_id] += win
     elif combo == ["🍋", "🍋", "🍋"]:
         win = bet * 2
-        payout_text = f"🎰 Крутим барабаны...\n{combo_text}\n🎉 Вы выиграли 2x ставки: {win}!"
+        payout_text = f"🎰 Крутим барабаны...\n————————\n| {combo_text[0]} | {combo_text[1]} | {combo_text[2]} |\n————————\n🎉 Вы выиграли 2x ставки: {win}!"
         users_balance[user_id] += win
     else:
-        payout_text = f"🎰 Крутим барабаны...\n{combo_text}\nВы проиграли ставку {bet}.\n😢 Повезёт в следующий раз!"
+        payout_text = f"🎰 Крутим барабаны...\n————————\n| {combo_text[0]} | {combo_text[1]} | {combo_text[2]} |\n————————\nВы проиграли ставку {bet}.\n😢 Повезёт в следующий раз!"
 
     balance = users_balance[user_id]
     await message.answer(f"{payout_text}\nВаш текущий баланс: {balance}")
