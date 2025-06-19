@@ -1,16 +1,16 @@
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command, CommandObject
 from aiogram.types import Message
-from aiogram.client.session.aiohttp import AiohttpSession
-import aiohttp
 import random
 import asyncio
 import time
+import os
+from dotenv import load_dotenv
 
-API_TOKEN = "8130812630:AAGy8tagyoTykyeDlrIVdrMPlKCzasjdbwI"  # <-- ВСТАВЬТЕ СЮДА СВОЙ ТОКЕН
+load_dotenv()
+API_TOKEN = os.getenv('TOKEN')
 
-session = AiohttpSession(proxy='http://192.168.250.193:3128/')
-bot = Bot(token=API_TOKEN, session=session, parse_mode=None)
+bot = Bot(token=API_TOKEN, parse_mode=None)
 dp = Dispatcher()
 
 users_balance = {}
